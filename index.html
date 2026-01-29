@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Fitness Trainingsmethoden</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #1d2671, #c33764);
+    color: white;
+}
+
+.container {
+    padding: 40px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+h1, h2, h3 {
+    text-align: center;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.card {
+    background: rgba(255,255,255,0.15);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s;
+    backdrop-filter: blur(10px);
+}
+
+.card:hover {
+    transform: scale(1.05);
+    background: rgba(255,255,255,0.25);
+}
+
+.workout {
+    display: none;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    max-width: 500px;
+    margin: 20px auto;
+}
+
+ul li {
+    background: rgba(255,255,255,0.2);
+    margin: 10px 0;
+    padding: 15px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+/* Sportarten */
+.sport-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.sport-card {
+    background: rgba(0,0,0,0.25);
+    padding: 20px;
+    border-radius: 18px;
+}
+
+.back-btn {
+    display: block;
+    margin: 40px auto;
+    padding: 12px 30px;
+    border-radius: 30px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    color: #c33764;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HAUPTSEITE -->
+<div class="container" id="home">
+    <h1>Fitness Trainingsmethoden</h1>
+    <div class="grid">
+        <div class="card" onclick="showWorkout('schnellkraft')">Schnellkraft</div>
+        <div class="card" onclick="showWorkout('maximalkraft')">Maximalkraft</div>
+        <div class="card" onclick="showWorkout('ausdauer')">Ausdauer</div>
+        <div class="card" onclick="showWorkout('beweglichkeit')">Beweglichkeit</div>
+        <div class="card" onclick="showWorkout('intensitaet')">Intensitätstraining</div>
+        <div class="card" onclick="showWorkout('entspannung')">Entspannung</div>
+    </div>
+</div>
+
+<!-- WORKOUT SEITE -->
+<div class="container workout" id="schnellkraft">
+<h2>Schnellkraft Workout</h2>
+<ul>
+    <li>Box Jumps</li>
+    <li>Jump Squats</li>
+    <li>Medizinball-Würfe</li>
+    <li>Sprints</li>
+    <li>Kettlebell Swings</li>
+</ul>
+
+<h3>Passende Sportarten & Übungen</h3>
+<div class="sport-grid">
+
+<div class="sport-card">
+<h4>⚽ Fußball</h4>
+<ul>
+<li>Antrittssprints</li>
+<li>Einbeinige Sprünge</li>
+<li>Koordinationsleiter</li>
+<li>Beinachsen-Stabi</li>
+</ul>
+</div>
+
+<div class="sport-card">
+<h4>🏀 Basketball</h4>
+<ul>
+<li>Vertikale Sprünge</li>
+<li>Defensive Slides</li>
+<li>Sprint-Stopps</li>
+<li>Reaktionsübungen</li>
+</ul>
+</div>
+
+<div class="sport-card">
+<h4>🤾 Handball</h4>
+<ul>
+<li>Sprungwürfe</li>
+<li>Seitliche Hüpfer</li>
+<li>Wurfkrafttraining</li>
+<li>Agility Drills</li>
+</ul>
+</div>
+
+<div class="sport-card">
+<h4>🏊 Schwimmen</h4>
+<ul>
+<li>Explosive Abstoßübungen</li>
+<li>Core-Sprints</li>
+<li>Resistance-Band-Züge</li>
+<li>Starts vom Beckenrand</li>
+</ul>
+</div>
+
+</div>
+
+<button class="back-btn" onclick="goHome()">Zurück</button>
+</div>
+
+<script>
+function showWorkout(id){
+    document.getElementById("home").style.display="none";
+    document.querySelectorAll(".workout").forEach(w=>w.style.display="none");
+    document.getElementById(id).style.display="block";
+}
+function goHome(){
+    document.getElementById("home").style.display="block";
+    document.querySelectorAll(".workout").forEach(w=>w.style.display="none");
+}
+</script>
+
+</body>
+</html>
